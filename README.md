@@ -86,7 +86,11 @@ proxy.ts                     Next.js 16 proxy (formerly middleware): session ref
 ## 1. Supabase setup
 
 1. Create a project at [supabase.com](https://supabase.com) (choose the Singapore region for Malaysian visitors).
-2. Apply the migrations **in filename order**. Use either method:
+2. Apply the migrations **in filename order**.
+
+   **Automatic (Vercel + Supabase integration, used by the live site):** every production build runs `scripts/migrate.mjs` before `next build`. It connects using `POSTGRES_URL_NON_POOLING` (or `POSTGRES_URL`), applies any migration files and `seed.sql` that haven't run yet, each in its own transaction, and records them in `shomii_private.schema_migrations`. A failed migration fails the build, so the previous deployment stays live. Local builds and preview builds skip this step; set `RUN_MIGRATIONS=1` to force it, or run `npm run db:migrate`.
+
+   **Manually,** use either method:
 
    **SQL editor (no tools needed):** open *SQL Editor* in the dashboard, then paste and run each file from `supabase/migrations/`:
 
@@ -96,6 +100,7 @@ proxy.ts                     Next.js 16 proxy (formerly middleware): session ref
    20250601000200_storage.sql
    20250601000300_analytics.sql
    20250601000400_collection_functions.sql
+   20250601000500_admin_allowlist.sql
    ```
 
    **Supabase CLI:**
@@ -120,6 +125,8 @@ Copy `.env.example` to `.env.local` and fill it in. `.env.local` is git-ignored.
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Public (sent to browsers) | Project Settings → API Keys → `anon` / publishable | Read-only public access, limited by RLS |
 | `NEXT_PUBLIC_SITE_URL` | Public | Your domain | Canonical URLs, Open Graph and sitemap |
 | `SUPABASE_SERVICE_ROLE_KEY` | **Private, server only** | Project Settings → API Keys → `service_role` / secret | Only used by `/go/[productId]` to insert click records |
+| `POSTGRES_URL_NON_POOLING` / `POSTGRES_URL` | **Private, build only** | Added by the Vercel Supabase integration | Used by `scripts/migrate.mjs` during production builds |
+| `ADMIN_EMAIL` | Private (not secret) | You choose | Email address that is granted the admin role (see section 3) |
 
 Rules:
 
@@ -130,6 +137,10 @@ Rules:
 ## 3. Create the first admin
 
 There is no public registration, and no credentials are stored in code.
+
+**With automatic migrations:** set `ADMIN_EMAIL` in Vercel (Production). Each build adds that address to `public.admin_emails`, a table that can't be reached through the API. A trigger then makes the matching account an admin as soon as it exists **and its email is confirmed**. Create the account in Supabase (**Authentication → Users → Add user**, with **Auto Confirm User** ticked) and it becomes an admin immediately. There's no need to redeploy or run SQL. Also turn off **Allow new users to sign up** (Authentication → Sign In / Providers), so nobody else can register an account.
+
+**Manually:**
 
 1. In the Supabase dashboard, go to **Authentication → Users → Add user → Create new user**. Enter your email and a strong password, and tick **Auto Confirm User**.
 2. A trigger creates a matching row in `public.profiles` with role `user`. Promote it in the **SQL Editor**:
