@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BadgeCheck, Tag } from "lucide-react";
 import { AppImage } from "@/components/ui/AppImage";
 import { formatPrice } from "@/lib/utils/format";
 import type { ProductSummary } from "@/types";
@@ -46,19 +47,44 @@ function HeroBag() {
 
 export function HeroVisual({ products }: { products: ProductSummary[] }) {
   const [first, second] = products;
+  const chip =
+    "glass-strong animate-fade-up absolute flex w-48 items-center gap-3 rounded-2xl p-2.5 transition-transform hover:-translate-y-0.5 sm:w-56";
+
   return (
     <div className="relative mx-auto aspect-square w-full max-w-[520px]">
-      <div className="absolute inset-[8%] rounded-full bg-gradient-to-br from-brand-soft via-white to-transparent" />
-      <div className="animate-float absolute inset-[14%]">
+      {/* Liquid-glass orb: glow, glass disc and two thin rings */}
+      <div aria-hidden className="absolute inset-[14%] rounded-full bg-brand/30 blur-[70px]" />
+      <div aria-hidden className="glass absolute inset-[7%] rounded-full" />
+      <div aria-hidden className="absolute inset-[2%] rounded-full border border-line" />
+      <div aria-hidden className="absolute inset-[18%] rounded-full border border-white/10 light:border-white/70" />
+      <div
+        aria-hidden
+        className="absolute inset-[7%] rounded-full bg-[radial-gradient(60%_45%_at_30%_18%,rgb(255_255_255/0.22),transparent_70%)]"
+      />
+      <div className="animate-float absolute inset-[16%]">
         <HeroBag />
       </div>
 
+      {!first && (
+        <>
+          <span className={`${chip} top-[8%] left-0 w-auto pr-4 sm:w-auto`}>
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-soft text-brand-strong">
+              <BadgeCheck className="h-4 w-4" aria-hidden />
+            </span>
+            <span className="text-xs font-medium text-ink">Hand-picked, never scraped</span>
+          </span>
+          <span className={`${chip} right-0 bottom-[12%] w-auto pr-4 [animation-delay:150ms] sm:w-auto`}>
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-soft text-brand-strong">
+              <Tag className="h-4 w-4" aria-hidden />
+            </span>
+            <span className="text-xs font-medium text-ink">Prices in RM</span>
+          </span>
+        </>
+      )}
+
       {first && (
-        <Link
-          href={`/products/${first.slug}`}
-          className="animate-fade-up absolute top-[6%] left-0 flex w-48 items-center gap-3 rounded-2xl border border-line bg-white/95 p-2.5 shadow-[0_12px_30px_-12px_rgba(0,0,0,0.2)] transition-transform hover:-translate-y-0.5 sm:w-56"
-        >
-          <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-neutral-50">
+        <Link href={`/products/${first.slug}`} className={`${chip} top-[6%] left-0`}>
+          <span className="glass-tile relative h-12 w-12 shrink-0 overflow-hidden rounded-xl">
             <AppImage src={first.main_image} alt="" fill sizes="48px" className="object-contain p-1" />
           </span>
           <span className="min-w-0">
@@ -68,11 +94,8 @@ export function HeroVisual({ products }: { products: ProductSummary[] }) {
         </Link>
       )}
       {second && (
-        <Link
-          href={`/products/${second.slug}`}
-          className="animate-fade-up absolute right-0 bottom-[10%] flex w-48 items-center gap-3 rounded-2xl border border-line bg-white/95 p-2.5 shadow-[0_12px_30px_-12px_rgba(0,0,0,0.2)] [animation-delay:150ms] transition-transform hover:-translate-y-0.5 sm:w-56"
-        >
-          <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-neutral-50">
+        <Link href={`/products/${second.slug}`} className={`${chip} right-0 bottom-[10%] [animation-delay:150ms]`}>
+          <span className="glass-tile relative h-12 w-12 shrink-0 overflow-hidden rounded-xl">
             <AppImage src={second.main_image} alt="" fill sizes="48px" className="object-contain p-1" />
           </span>
           <span className="min-w-0">

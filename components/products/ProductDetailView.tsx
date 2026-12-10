@@ -72,7 +72,7 @@ export function ProductDetailView({
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
           <ProductGallery images={gallery} name={product.name} />
 
-          <div className="lg:sticky lg:top-24 lg:self-start">
+          <div className="lg:sticky lg:top-28 lg:self-start">
             {product.category && (
               <Link
                 href={`/products?category=${product.category.slug}`}
@@ -95,7 +95,7 @@ export function ProductDetailView({
               </p>
             </div>
 
-            <div className="mt-7 rounded-[var(--radius-card)] border border-line bg-surface p-5">
+            <div className="glass mt-7 rounded-[var(--radius-card)] p-5">
               {canBuy ? (
                 preview ? (
                   <div>
@@ -134,7 +134,7 @@ export function ProductDetailView({
                 <h2 id="specs-heading" className="text-sm font-semibold text-ink">
                   Specifications
                 </h2>
-                <dl className="mt-3 divide-y divide-line rounded-[var(--radius-card)] border border-line bg-surface text-sm">
+                <dl className="glass mt-3 divide-y divide-line overflow-hidden rounded-[var(--radius-card)] text-sm">
                   {product.specifications.map((s, i) => (
                     <div key={`${s.label}-${i}`} className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 px-4 py-3">
                       <dt className="text-muted">{s.label}</dt>
@@ -151,12 +151,12 @@ export function ProductDetailView({
       <Container className="mt-16 grid gap-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-16">
         <div className="space-y-12">
           {product.recommendation && (
-            <section aria-labelledby="why-heading" className="relative rounded-[1.75rem] bg-ink p-7 text-white sm:p-10">
-              <Quote className="absolute top-7 right-7 h-8 w-8 text-brand/40" aria-hidden />
-              <h2 id="why-heading" className="text-xs font-semibold tracking-[0.16em] text-brand uppercase">
+            <section aria-labelledby="why-heading" className="glass relative overflow-hidden rounded-[1.75rem] p-7 sm:p-10">
+              <div aria-hidden className="pointer-events-none absolute -top-20 -right-16 h-56 w-56 rounded-full bg-brand/25 blur-3xl" /><Quote className="absolute top-7 right-7 h-8 w-8 text-brand/50" aria-hidden />
+              <h2 id="why-heading" className="relative text-xs font-semibold tracking-[0.16em] text-brand-strong uppercase">
                 Why we recommend it
               </h2>
-              <div className="mt-4 space-y-4 text-lg leading-relaxed text-neutral-200">
+              <div className="relative mt-4 space-y-4 text-lg leading-relaxed text-ink">
                 <Paragraphs text={product.recommendation} />
               </div>
             </section>
@@ -167,7 +167,7 @@ export function ProductDetailView({
               <h2 id="about-heading" className="text-2xl font-semibold tracking-tight text-ink">
                 About this product
               </h2>
-              <div className="mt-4 space-y-4 text-[15px] leading-relaxed text-neutral-700">
+              <div className="mt-4 space-y-4 text-[15px] leading-relaxed text-ink-soft">
                 <Paragraphs text={product.description} />
               </div>
             </section>
@@ -177,14 +177,14 @@ export function ProductDetailView({
         {(product.pros.length > 0 || product.cons.length > 0) && (
           <div className="space-y-6">
             {product.pros.length > 0 && (
-              <section aria-labelledby="pros-heading" className="rounded-[var(--radius-card)] border border-line bg-surface p-6">
+              <section aria-labelledby="pros-heading" className="glass rounded-[var(--radius-card)] p-6">
                 <h2 id="pros-heading" className="text-sm font-semibold text-ink">
                   What we like
                 </h2>
                 <ul className="mt-4 space-y-3">
                   {product.pros.map((p, i) => (
-                    <li key={i} className="flex gap-3 text-sm leading-relaxed text-neutral-700">
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+                    <li key={i} className="flex gap-3 text-sm leading-relaxed text-ink-soft">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-400/15 text-emerald-400 light:text-emerald-600">
                         <Check className="h-3 w-3" aria-hidden />
                       </span>
                       {p}
@@ -194,14 +194,14 @@ export function ProductDetailView({
               </section>
             )}
             {product.cons.length > 0 && (
-              <section aria-labelledby="cons-heading" className="rounded-[var(--radius-card)] border border-line bg-surface p-6">
+              <section aria-labelledby="cons-heading" className="glass rounded-[var(--radius-card)] p-6">
                 <h2 id="cons-heading" className="text-sm font-semibold text-ink">
                   Worth knowing
                 </h2>
                 <ul className="mt-4 space-y-3">
                   {product.cons.map((c, i) => (
-                    <li key={i} className="flex gap-3 text-sm leading-relaxed text-neutral-700">
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-neutral-100 text-neutral-500">
+                    <li key={i} className="flex gap-3 text-sm leading-relaxed text-ink-soft">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-hover text-muted">
                         <Minus className="h-3 w-3" aria-hidden />
                       </span>
                       {c}

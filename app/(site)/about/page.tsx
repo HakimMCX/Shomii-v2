@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Eyebrow } from "@/components/ui/SectionHeader";
 import Link from "next/link";
 import { HandHeart, ListChecks, Scale, Store } from "lucide-react";
 import { Container } from "@/components/ui/Container";
@@ -38,7 +39,7 @@ export default function AboutPage() {
     <>
       <Container className="pt-12 sm:pt-20">
         <div className="max-w-3xl">
-          <p className="mb-3 text-xs font-semibold tracking-[0.16em] text-brand-strong uppercase">About Shomii</p>
+          <Eyebrow>About Shomii</Eyebrow>
           <h1 className="text-4xl leading-[1.05] font-semibold tracking-[-0.045em] text-ink sm:text-6xl">
             Only quality, <span className="font-display font-normal text-brand-strong italic">always</span> worth it.
           </h1>
@@ -46,7 +47,7 @@ export default function AboutPage() {
             Shomii is a product discovery platform built to help people find useful products without having to search
             through endless listings.
           </p>
-          <p className="mt-4 text-[15px] leading-relaxed text-neutral-700">
+          <p className="mt-4 text-[15px] leading-relaxed text-ink-soft">
             We believe every purchase should be worth your money. So we carefully pick products that offer real value,
             reliability and usefulness, and leave out the rest. The goal is simple: help you find things worth buying,
             without wasting money on poor-quality items.
@@ -58,8 +59,8 @@ export default function AboutPage() {
         <h2 className="text-2xl font-semibold tracking-tight text-ink">How we curate</h2>
         <div className="mt-8 grid gap-5 sm:grid-cols-2">
           {PRINCIPLES.map(({ icon: Icon, title, text }) => (
-            <div key={title} className="rounded-[var(--radius-card)] border border-line bg-surface p-6">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-soft text-brand-strong">
+            <div key={title} className="glass rounded-[var(--radius-card)] p-6">
+              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-soft text-brand-strong ring-1 ring-brand/25">
                 <Icon className="h-5 w-5" aria-hidden />
               </span>
               <h3 className="mt-4 font-semibold tracking-tight text-ink">{title}</h3>
@@ -70,12 +71,12 @@ export default function AboutPage() {
       </Container>
 
       <Container className="mt-16">
-        <div className="flex flex-col items-start justify-between gap-6 rounded-[1.75rem] bg-ink p-8 text-white sm:flex-row sm:items-center sm:p-12">
+        <div className="glass relative flex flex-col items-start justify-between gap-6 overflow-hidden rounded-[2rem] p-8 sm:flex-row sm:items-center sm:p-12">
           <div>
             <p className="text-2xl font-semibold tracking-tight">Shop smart. Choose quality. Choose Shomii.</p>
-            <p className="mt-2 text-sm text-neutral-400">Start with what we&apos;ve picked so far.</p>
+            <p className="mt-2 text-sm text-muted">Start with what we&apos;ve picked so far.</p>
           </div>
-          <Link href="/products" className="btn bg-white text-ink hover:bg-neutral-200">
+          <Link href="/products" className="btn-brand relative">
             Explore Products
           </Link>
         </div>

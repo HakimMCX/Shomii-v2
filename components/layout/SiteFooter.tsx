@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
-import { Container } from "@/components/ui/Container";
 import type { SiteSettings } from "@/types";
 
 const COLUMNS = [
@@ -31,8 +30,8 @@ const COLUMNS = [
 export function SiteFooter({ settings }: { settings: SiteSettings }) {
   const year = new Date().getFullYear();
   return (
-    <footer className="mt-24 border-t border-line bg-surface">
-      <Container className="py-14">
+    <footer className="mt-28 px-3 pb-6 sm:px-6">
+      <div className="glass mx-auto w-full max-w-6xl rounded-[2rem] px-6 py-12 sm:px-10">
         <div className="grid gap-10 md:grid-cols-[1.4fr_repeat(3,1fr)]">
           <div className="max-w-xs">
             <Link href="/" aria-label={`${settings.site_name} home`} className="inline-block rounded-lg">
@@ -45,11 +44,11 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
           </div>
           {COLUMNS.map((col) => (
             <div key={col.title}>
-              <h2 className="text-xs font-semibold tracking-[0.14em] text-neutral-400 uppercase">{col.title}</h2>
+              <h2 className="text-xs font-semibold tracking-[0.14em] text-muted uppercase">{col.title}</h2>
               <ul className="mt-4 space-y-2.5">
                 {col.links.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className="text-sm text-neutral-600 transition-colors hover:text-ink">
+                    <Link href={l.href} className="text-sm text-ink-soft transition-colors hover:text-brand-strong">
                       {l.label}
                     </Link>
                   </li>
@@ -69,7 +68,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
             </Link>
           </p>
         </div>
-      </Container>
+      </div>
     </footer>
   );
 }

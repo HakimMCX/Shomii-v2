@@ -272,6 +272,6 @@ Changing a `NEXT_PUBLIC_*` variable requires a redeploy, because these values ar
 
 ## Design notes
 
-- **Public site:** warm off-white (`#FAFAF9`), charcoal type (`#171717`), grey borders (`#E5E5E5`) and a teal accent taken from the Shomii shopping-bag logo (`#2CC0CB`, with `#0B7A85` for text and buttons to meet contrast). The editorial serif is used sparingly in headlines.
+- **Public site:** "liquid glass". It is **dark by default**, and visitors can switch to light mode with the sun/moon button in the header. The choice is saved in `localStorage` (`shomii-theme`) and applied before first paint by a small inline script in `app/layout.tsx`, so there's no flash. Colours are CSS variables in `app/globals.css` (`--sh-*`) exposed as Tailwind tokens (`bg-canvas`, `text-ink`, `border-line`, ...), so both themes share the same markup. Surfaces use the `glass` / `glass-strong` utilities (translucent gradient, backdrop blur, inner highlight) over a fixed background of soft teal and indigo lights (`.sh-backdrop`). Product photos sit on a light tile (`glass-tile`) because they are usually shot on white. The accent is the logo teal (`#2CC0CB`). Users who ask for reduced motion or reduced transparency get static, solid surfaces.
 - **Admin:** a dark dashboard inspired by the provided reference. It uses card-based stats, a highlighted primary metric, a pill-style navigation state and rounded panels, in the same teal accent.
 - The logo and favicon are inline SVG versions of the teal bag with a white dollar sign.

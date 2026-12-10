@@ -15,7 +15,7 @@ export function NewsletterForm() {
 
   return (
     <form action={action} className="w-full" noValidate>
-      <div className="flex flex-col gap-2 rounded-full sm:flex-row sm:border sm:border-line sm:bg-white sm:p-1.5">
+      <div className="flex flex-col gap-2 rounded-full sm:flex-row sm:border sm:border-line sm:bg-field sm:p-1.5 sm:backdrop-blur-xl">
         <label htmlFor="newsletter-email" className="sr-only">
           Email address
         </label>
@@ -28,10 +28,10 @@ export function NewsletterForm() {
           placeholder="you@example.com"
           aria-invalid={state && !state.ok ? true : undefined}
           aria-describedby={state && !state.ok ? "newsletter-error" : undefined}
-          className="h-12 min-w-0 flex-1 rounded-full border border-line bg-white px-5 text-sm outline-none placeholder:text-neutral-400 focus:border-brand-strong sm:h-11 sm:border-0"
+          className="h-12 min-w-0 flex-1 rounded-full border border-line bg-field px-5 text-sm text-ink outline-none placeholder:text-muted focus:border-brand sm:h-11 sm:border-0 sm:bg-transparent"
         />
         <input type="text" name="company" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
-        <SubmitButton className="btn-primary h-12 sm:h-11" pendingText="Joining...">
+        <SubmitButton className="btn-brand h-12 sm:h-11" pendingText="Joining...">
           Subscribe <ArrowRight className="h-4 w-4" aria-hidden />
         </SubmitButton>
       </div>

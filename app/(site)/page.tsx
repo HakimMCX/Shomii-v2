@@ -32,30 +32,30 @@ export default async function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden">
-        <Container className="grid items-center gap-10 pt-12 pb-16 md:grid-cols-[1.05fr_1fr] md:pt-20 md:pb-24 lg:gap-16">
+      <section className="relative">
+        <Container className="grid items-center gap-10 pt-14 pb-16 md:grid-cols-[1.05fr_1fr] md:pt-20 md:pb-24 lg:gap-14">
           <div className="animate-fade-up">
-            <p className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1 text-xs font-medium text-neutral-600">
-              <Sparkles className="h-3.5 w-3.5 text-brand-strong" aria-hidden />
+            <p className="glass inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium text-ink-soft">
+              <Sparkles className="h-3.5 w-3.5 text-brand" aria-hidden />
               Only Quality, Always Worth It.
             </p>
-            <h1 className="mt-6 text-[2.6rem] leading-[1.02] font-semibold tracking-[-0.045em] text-ink sm:text-6xl lg:text-[4.6rem]">
+            <h1 className="mt-7 text-[2.7rem] leading-[1.02] font-semibold tracking-[-0.045em] text-ink sm:text-6xl lg:text-[4.75rem]">
               Discover products{" "}
-              <span className="font-display font-normal tracking-[-0.02em] text-brand-strong italic">worth</span> your
+              <span className="text-gradient font-display font-normal tracking-[-0.01em] italic">worth</span> your
               attention.
             </h1>
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted">
               Thoughtfully curated products, useful gadgets, and everyday essentials worth exploring.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-3">
-              <Link href="/products" className="btn-primary h-12 px-7 text-[15px]">
+              <Link href="/products" className="btn-brand h-12 px-7 text-[15px]">
                 Explore Products <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
-              <Link href="/collections" className="btn-ghost h-12 px-5 text-[15px]">
+              <Link href="/collections" className="btn-outline h-12 px-6 text-[15px]">
                 Browse collections
               </Link>
             </div>
-            <p className="mt-10 text-sm text-neutral-500">Shop smart. Choose quality. Choose Shomii.</p>
+            <p className="mt-10 text-sm text-muted">Shop smart. Choose quality. Choose Shomii.</p>
           </div>
           <HeroVisual products={featured.length ? featured : latest} />
         </Container>
@@ -84,21 +84,19 @@ export default async function HomePage() {
       )}
 
       {/* Principles */}
-      <section className="border-y border-line bg-surface">
-        <Container className="grid gap-8 py-14 sm:grid-cols-3 sm:py-16">
+      <Container as="section" className="py-10">
+        <div className="grid gap-4 sm:grid-cols-3">
           {PRINCIPLES.map(({ icon: Icon, title, text }) => (
-            <div key={title} className="flex gap-4">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand-strong">
+            <div key={title} className="glass rounded-[var(--radius-card)] p-6">
+              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-soft text-brand-strong ring-1 ring-brand/25">
                 <Icon className="h-5 w-5" aria-hidden />
               </span>
-              <div>
-                <h3 className="font-semibold tracking-tight text-ink">{title}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-muted">{text}</p>
-              </div>
+              <h3 className="mt-4 font-semibold tracking-tight text-ink">{title}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted">{text}</p>
             </div>
           ))}
-        </Container>
-      </section>
+        </div>
+      </Container>
 
       {latest.length > 0 && (
         <Container as="section" className="py-14 sm:py-20">
@@ -125,38 +123,40 @@ export default async function HomePage() {
       )}
 
       {collections.length > 0 && (
-        <section className="bg-surface py-14 sm:py-20">
-          <Container>
-            <SectionHeader
-              eyebrow="Collections"
-              title="Curated collections"
-              description="Short lists for specific needs and budgets."
-              href="/collections"
-            />
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {collections.map((c) => (
-                <CollectionCard key={c.id} collection={c} />
-              ))}
-            </div>
-          </Container>
-        </section>
+        <Container as="section" className="py-14 sm:py-20">
+          <SectionHeader
+            eyebrow="Collections"
+            title="Curated collections"
+            description="Short lists for specific needs and budgets."
+            href="/collections"
+          />
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {collections.map((c) => (
+              <CollectionCard key={c.id} collection={c} />
+            ))}
+          </div>
+        </Container>
       )}
 
       {/* Newsletter */}
-      <Container as="section" className="pt-20">
-        <div className="relative overflow-hidden rounded-[2rem] bg-ink px-6 py-14 text-center sm:px-12 sm:py-20">
+      <Container as="section" className="pt-16">
+        <div className="glass relative overflow-hidden rounded-[2.25rem] px-6 py-14 text-center sm:px-12 sm:py-20">
           <div
-            className="pointer-events-none absolute -top-24 left-1/2 h-64 w-[36rem] -translate-x-1/2 rounded-full bg-brand/25 blur-3xl"
+            className="pointer-events-none absolute -top-28 left-1/2 h-72 w-[40rem] -translate-x-1/2 rounded-full bg-brand/25 blur-3xl"
+            aria-hidden
+          />
+          <div
+            className="pointer-events-none absolute -right-20 -bottom-28 h-64 w-64 rounded-full bg-indigo-500/20 blur-3xl"
             aria-hidden
           />
           <div className="relative mx-auto max-w-xl">
-            <h2 className="text-3xl font-semibold tracking-[-0.03em] text-white sm:text-4xl">
-              Good finds, <span className="font-display font-normal italic">occasionally.</span>
+            <h2 className="text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-4xl">
+              Good finds, <span className="text-gradient font-display font-normal italic">occasionally.</span>
             </h2>
-            <p className="mt-4 text-[15px] leading-relaxed text-neutral-400">
+            <p className="mt-4 text-[15px] leading-relaxed text-muted">
               Leave your email to hear about new picks and collections. We only use it for Shomii updates.
             </p>
-            <div className="mx-auto mt-8 max-w-md text-left [&_.btn-primary]:bg-brand [&_.btn-primary]:text-ink [&_.btn-primary:hover]:bg-[#5fd3db]">
+            <div className="mx-auto mt-8 max-w-md text-left">
               <NewsletterForm />
             </div>
           </div>

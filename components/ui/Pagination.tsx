@@ -28,8 +28,8 @@ export function Pagination({
   if (pageCount <= 1) return null;
   const dark = tone === "dark";
   const base = "flex h-10 min-w-10 items-center justify-center rounded-full px-3 text-sm transition-colors";
-  const idle = dark ? "text-night-muted hover:bg-night-raised hover:text-night-text" : "text-neutral-600 hover:bg-neutral-100";
-  const active = dark ? "bg-brand text-night font-medium" : "bg-ink text-white font-medium";
+  const idle = dark ? "text-night-muted hover:bg-night-raised hover:text-night-text" : "text-ink-soft hover:bg-hover hover:text-ink";
+  const active = dark ? "bg-brand text-night font-medium" : "bg-inverse text-on-inverse font-medium";
   const disabled = "pointer-events-none opacity-30";
 
   return (
@@ -45,7 +45,7 @@ export function Pagination({
       </Link>
       {pageList(page, pageCount).map((p, i) =>
         p === "gap" ? (
-          <span key={`gap-${i}`} className={cn(base, dark ? "text-night-muted" : "text-neutral-400")} aria-hidden>
+          <span key={`gap-${i}`} className={cn(base, dark ? "text-night-muted" : "text-muted")} aria-hidden>
             …
           </span>
         ) : (

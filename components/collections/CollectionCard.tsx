@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Layers } from "lucide-react";
 import { AppImage } from "@/components/ui/AppImage";
 import type { CollectionSummary } from "@/types";
 
@@ -7,29 +7,35 @@ export function CollectionCard({ collection }: { collection: CollectionSummary }
   return (
     <Link
       href={`/collections/${collection.slug}`}
-      className="group relative flex flex-col overflow-hidden rounded-[var(--radius-card)] border border-line bg-surface transition-shadow duration-300 hover:shadow-[0_18px_40px_-24px_rgba(0,0,0,0.25)]"
+      className="glass group relative flex flex-col overflow-hidden rounded-[var(--radius-card)] p-2.5 transition-all duration-300 hover:-translate-y-1 hover:border-line-strong"
     >
-      <div className="relative aspect-[16/10] overflow-hidden bg-neutral-100">
-        <AppImage
-          src={collection.cover_image}
-          alt=""
-          fill
-          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-          fallbackClassName="bg-gradient-to-br from-brand-soft to-neutral-100 text-brand/40"
-        />
+      <div className="relative aspect-[16/10] overflow-hidden rounded-[1.1rem]">
+        {collection.cover_image ? (
+          <AppImage
+            src={collection.cover_image}
+            alt=""
+            fill
+            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+          />
+        ) : (
+          <div className="flex h-full w-full items-center justify-center bg-[radial-gradient(80%_80%_at_30%_20%,rgb(44_192_203/0.35),transparent_70%),radial-gradient(70%_70%_at_80%_80%,rgb(129_140_248/0.3),transparent_70%)]">
+            <Layers className="h-10 w-10 text-ink/30" aria-hidden />
+          </div>
+        )}
+        {/* Glass caption pill over the image */}
+        <span className="absolute bottom-3 left-3 rounded-full bg-[#07080d]/60 px-3 py-1 text-xs font-medium text-white backdrop-blur-md">
+          {collection.product_count} {collection.product_count === 1 ? "product" : "products"}
+        </span>
       </div>
-      <div className="flex flex-1 items-start justify-between gap-4 p-5">
+      <div className="flex flex-1 items-start justify-between gap-4 px-3 pt-4 pb-3">
         <div className="min-w-0">
           <h3 className="text-lg font-semibold tracking-tight text-ink">{collection.title}</h3>
           {collection.description && (
             <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-muted">{collection.description}</p>
           )}
-          <p className="mt-3 text-xs font-medium text-neutral-500">
-            {collection.product_count} {collection.product_count === 1 ? "product" : "products"}
-          </p>
         </div>
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line transition-colors group-hover:border-ink group-hover:bg-ink group-hover:text-white">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-hover text-ink transition-colors group-hover:border-transparent group-hover:bg-brand group-hover:text-[#031a1d]">
           <ArrowUpRight className="h-4 w-4" aria-hidden />
         </span>
       </div>

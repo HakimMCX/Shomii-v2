@@ -19,7 +19,7 @@ export function AppImage({ src, alt, className, fallbackClassName, ...rest }: Pr
     return (
       <div
         className={cn(
-          "flex h-full w-full items-center justify-center bg-neutral-100 text-neutral-300",
+          "flex h-full w-full items-center justify-center bg-hover text-muted/60",
           fallbackClassName,
         )}
         role="img"

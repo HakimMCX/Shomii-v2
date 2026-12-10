@@ -22,13 +22,13 @@ export function ProductFilters({ categories, sorts, current }: Props) {
   const hasFilters = Boolean(current.q || current.category || current.min || current.max);
 
   return (
-    <Form ref={formRef} action="/products" className="rounded-[var(--radius-card)] border border-line bg-surface p-4 sm:p-5">
+    <Form ref={formRef} action="/products" className="glass rounded-[var(--radius-card)] p-3 sm:p-4">
       <div className="grid gap-3 md:grid-cols-[minmax(0,2fr)_minmax(0,1.2fr)_minmax(0,1.4fr)_minmax(0,1.2fr)_auto]">
         <div className="relative">
           <label htmlFor="filter-q" className="sr-only">
             Search by product name
           </label>
-          <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-neutral-400" aria-hidden />
+          <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted" aria-hidden />
           <input
             id="filter-q"
             name="q"
@@ -76,7 +76,7 @@ export function ProductFilters({ categories, sorts, current }: Props) {
             placeholder="Min RM"
             className="field-input"
           />
-          <span className="text-neutral-300" aria-hidden>
+          <span className="text-muted/60" aria-hidden>
             –
           </span>
           <label htmlFor="filter-max" className="sr-only">
@@ -108,7 +108,7 @@ export function ProductFilters({ categories, sorts, current }: Props) {
           </select>
         </div>
 
-        <button type="submit" className="btn-primary h-[42px]">
+        <button type="submit" className="btn-brand h-[42px]">
           <SlidersHorizontal className="h-4 w-4" aria-hidden /> Apply
         </button>
       </div>

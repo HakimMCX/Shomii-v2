@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Eyebrow } from "@/components/ui/SectionHeader";
 import Link from "next/link";
 import { SearchX } from "lucide-react";
 import { Container } from "@/components/ui/Container";
@@ -49,7 +50,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
   return (
     <Container className="pt-12 pb-8 sm:pt-16">
       <header className="mb-8 max-w-2xl">
-        <p className="mb-2 text-xs font-semibold tracking-[0.16em] text-brand-strong uppercase">Discover</p>
+        <Eyebrow>Discover</Eyebrow>
         <h1 className="text-4xl font-semibold tracking-[-0.04em] text-ink sm:text-5xl">
           {activeCategory ? activeCategory.name : "All products"}
         </h1>

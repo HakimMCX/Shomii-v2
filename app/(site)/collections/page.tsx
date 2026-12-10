@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Eyebrow } from "@/components/ui/SectionHeader";
 import { LayoutGrid } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { EmptyState } from "@/components/ui/EmptyState";
@@ -19,7 +20,7 @@ export default async function CollectionsPage() {
   return (
     <Container className="pt-12 sm:pt-16">
       <header className="mb-10 max-w-2xl">
-        <p className="mb-2 text-xs font-semibold tracking-[0.16em] text-brand-strong uppercase">Collections</p>
+        <Eyebrow>Collections</Eyebrow>
         <h1 className="text-4xl font-semibold tracking-[-0.04em] text-ink sm:text-5xl">Curated collections</h1>
         <p className="mt-3 text-[15px] leading-relaxed text-muted">
           Short, considered lists that answer one question each, like what to buy on a budget or what makes a desk

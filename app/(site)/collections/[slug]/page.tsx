@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Eyebrow } from "@/components/ui/SectionHeader";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, PackageOpen } from "lucide-react";
@@ -49,19 +50,19 @@ export default async function CollectionPage({ params }: Props) {
 
         <header className="mt-6 grid items-end gap-8 lg:grid-cols-2">
           <div>
-            <p className="mb-2 text-xs font-semibold tracking-[0.16em] text-brand-strong uppercase">Collection</p>
+            <Eyebrow>Collection</Eyebrow>
             <h1 className="text-4xl font-semibold tracking-[-0.04em] text-ink sm:text-5xl">{collection.title}</h1>
             {collection.description && (
               <p className="mt-4 max-w-xl text-[17px] leading-relaxed whitespace-pre-line text-muted">
                 {collection.description}
               </p>
             )}
-            <p className="mt-4 text-sm text-neutral-500">
+            <p className="mt-4 text-sm text-muted">
               {collection.products.length} {collection.products.length === 1 ? "product" : "products"}
             </p>
           </div>
           {collection.cover_image && (
-            <div className="relative aspect-[16/10] overflow-hidden rounded-[1.75rem] border border-line bg-neutral-100">
+            <div className="glass relative aspect-[16/10] overflow-hidden rounded-[2rem]">
               <AppImage
                 src={collection.cover_image}
                 alt={collection.title}
