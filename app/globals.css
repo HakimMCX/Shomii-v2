@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+/* -------------------------------------------------------------------------
+   Shomii design tokens
+   Public site: warm off-white, charcoal type, teal brand accent (from the
+   shopping-bag logo). Admin: dark dashboard palette.
+   ------------------------------------------------------------------------- */
+@theme {
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-instrument), ui-serif, Georgia, serif;
+
+  --color-ink: #171717;
+  --color-muted: #737373;
+  --color-canvas: #fafaf9;
+  --color-surface: #ffffff;
+  --color-line: #e5e5e5;
+
+  --color-brand: #2cc0cb;        /* logo teal, decorative use */
+  --color-brand-strong: #0b7a85; /* AA contrast with white text */
+  --color-brand-deep: #075e66;
+  --color-brand-soft: #e7f7f8;
+
+  --color-accent: #2563eb;
+
+  --color-night: #0a0b10;
+  --color-night-panel: #12141c;
+  --color-night-raised: #191c26;
+  --color-night-line: #252836;
+  --color-night-text: #e9eaef;
+  --color-night-muted: #8b90a3;
+
+  --radius-card: 1.25rem;
+
+  --animate-fade-up: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-float: float 7s ease-in-out infinite;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+  }
+  ::selection {
+    background: var(--color-brand-soft);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand-strong);
+    outline-offset: 2px;
+  }
+  .admin-theme :focus-visible {
+    outline-color: var(--color-brand);
+  }
+  input[type="number"]::-webkit-inner-spin-button {
+    opacity: 0.4;
+  }
+}
+
+/* Buttons (public site) */
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-ink text-white hover:bg-neutral-800;
+}
+@utility btn-brand {
+  @apply btn bg-brand-strong text-white hover:bg-brand-deep;
+}
+@utility btn-outline {
+  @apply btn border border-line bg-surface text-ink hover:border-neutral-300 hover:bg-neutral-50;
+}
+@utility btn-ghost {
+  @apply btn text-ink hover:bg-neutral-100;
+}
+
+/* Form controls (public site) */
+@utility field-label {
+  @apply mb-1.5 block text-sm font-medium text-ink;
+}
+@utility field-input {
+  @apply block w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-neutral-400 transition-colors focus:border-brand-strong focus:outline-none focus:ring-4 focus:ring-brand/15;
+}
+@utility field-error {
+  @apply mt-1.5 text-xs text-red-600;
+}
+
+/* Admin */
+@utility a-card {
+  @apply rounded-2xl border border-night-line bg-night-panel;
+}
+@utility a-label {
+  @apply mb-1.5 block text-xs font-medium tracking-wide text-night-muted;
+}
+@utility a-input {
+  @apply block w-full rounded-xl border border-night-line bg-night-raised px-3.5 py-2.5 text-sm text-night-text placeholder:text-neutral-500 transition-colors focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/15 disabled:opacity-60;
+}
+@utility a-btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility a-btn-primary {
+  @apply a-btn bg-brand text-night hover:bg-[#5fd3db];
+}
+@utility a-btn-secondary {
+  @apply a-btn border border-night-line bg-night-raised text-night-text hover:border-neutral-600;
+}
+@utility a-btn-ghost {
+  @apply a-btn text-night-muted hover:bg-night-raised hover:text-night-text;
+}
+@utility a-btn-danger {
+  @apply a-btn bg-red-500/10 text-red-300 hover:bg-red-500/20;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
